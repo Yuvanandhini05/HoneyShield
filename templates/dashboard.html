@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HoneyShield Dashboard</title>
+    <style>
+        body {
+            background: black;
+            color: lime;
+            font-family: monospace;
+            text-align: center;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 90%;
+        }
+        th, td {
+            border: 1px solid lime;
+            padding: 10px;
+        }
+        th {
+            background: lime;
+            color: black;
+        }
+        h2 {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚨 HoneyShield Dashboard</h1>
+
+<h2>Total Attempts: {{ total }}</h2>
+
+<table>
+<tr>
+    <th>Username</th>
+    <th>Password</th>
+    <th>IP</th>
+    <th>Time</th>
+</tr>
+
+{% for row in logs %}
+<tr>
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+    <td>{{ row[3] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

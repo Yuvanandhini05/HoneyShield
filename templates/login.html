@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HoneyShield Login</title>
+    <style>
+        body {
+            background: black;
+            color: lime;
+            font-family: monospace;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            background: black;
+            border: 1px solid lime;
+            color: lime;
+            width: 220px;
+        }
+
+        input::placeholder {
+            color: #00ff99;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: lime;
+            border: none;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00cc00;
+        }
+
+        .msg {
+            margin-top: 20px;
+            color: red;
+            font-size: 14px;
+        }
+
+        .dashboard-btn {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔐 HoneyShield Login</h1>
+
+<form method="POST">
+    <input type="text" name="username" placeholder="Username" required><br>
+    <input type="password" name="password" placeholder="Password" required><br>
+    <button type="submit">Login</button>
+</form>
+
+{% if message %}
+<div class="msg">
+    {{ message }}
+</div>
+{% endif %}
+
+<div class="dashboard-btn">
+    <a href="/dashboard">
+        <button>📊 View Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>
